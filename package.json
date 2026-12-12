@@ -1,0 +1,19 @@
+{
+  "name": "brain-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "macOS Chrome 上针对 platform.worldquantbrain.com 的声明式自动化",
+  "scripts": {
+    "brain": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
