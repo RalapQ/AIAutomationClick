@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { config } from './config.js';
-import { openSession } from './browser.js';
+import { openSession, saveState } from './browser.js';
 import { goto, isLoggedIn, listNavigation, waitForLogin } from './brain.js';
 import { formatSnapshot, snapshotPage } from './snapshot.js';
 import { runFlow, type FlowFile } from './flow.js';
@@ -51,7 +51,7 @@ async function main(): Promise<void> {
   try {
     switch (command) {
       case 'login':
-        await cmdLogin(session.page);
+        await cmdLogin(session);
         break;
 
       case 'status':
@@ -82,22 +82,27 @@ async function main(): Promise<void> {
   }
 }
 
-async function cmdLogin(page: import('playwright-core').Page): Promise<void> {
+async function cmdLogin(session: import('./browser.js').Session): Promise<void> {
+  const { page } = session;
   await goto(page, '/');
 
   if (await isLoggedIn(page)) {
-    console.log(`已登录，无需重复登录。配置目录：${config.userDataDir}`);
+    const saved = await saveState(session.context);
+    console.log(`已登录，登录态已同步到 ${saved}`);
     return;
   }
 
-  console.log('请在打开的 Chrome 窗口内完成登录（账号密码 + 可能的 2FA）。');
+  console.log('请在「刚刚弹出的这个」Chrome 窗口内完成登录（账号密码 + 可能的 2FA）。');
+  console.log('注意：你日常使用的 Chrome 不算，必须是脚本拉起的这个窗口。');
   console.log(`最多等待 ${Math.round(config.loginTimeoutMs / 1000)} 秒…\n`);
 
   const ok = await waitForLogin(page);
   if (!ok) throw new Error('等待登录超时，未检测到已登录状态');
 
-  console.log('登录成功，Cookie 已写入专用配置目录，后续脚本可直接复用。');
-  console.log(`配置目录：${config.userDataDir}`);
+  const saved = await saveState(session.context);
+  console.log('\n登录成功，登录态已备份：');
+  console.log(`  ${saved}`);
+  console.log(`  ${config.userDataDir}`);
 }
 
 async function cmdStatus(page: import('playwright-core').Page): Promise<void> {

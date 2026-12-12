@@ -10,6 +10,9 @@ export const config = {
   /** 专用 Chrome 配置文件目录。登录态（Cookie）存在这里，脚本重启后仍然有效。 */
   userDataDir: process.env.BRAIN_PROFILE_DIR ?? join(homedir(), '.brain-agent', 'chrome-profile'),
 
+  /** 登录态的独立备份（cookies + localStorage），不依赖 Chrome 自己刷盘。 */
+  statePath: process.env.BRAIN_STATE ?? join(homedir(), '.brain-agent', 'state.json'),
+
   /** 失败截图、页面快照的落盘位置。 */
   artifactsDir: process.env.BRAIN_ARTIFACTS ?? join(process.cwd(), 'artifacts'),
 
