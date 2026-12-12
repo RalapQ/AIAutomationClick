@@ -90,6 +90,12 @@ async function main(): Promise<void> {
   } finally {
     if (!keepOpen) await session.close();
   }
+
+  if (session.attached && !keepOpen) {
+    // 附着模式下 Playwright 的 CDP 长连接会挂住事件循环，主动退出；
+    // 断开的只是调试连接，Chrome 窗口本身不受影响。
+    process.exit(process.exitCode ?? 0);
+  }
 }
 
 async function cmdOpen(): Promise<void> {
