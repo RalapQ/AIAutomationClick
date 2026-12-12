@@ -1,0 +1,456 @@
+{
+  "url": "https://platform.worldquantbrain.com/simulate",
+  "title": "WorldQuant BRAIN",
+  "nodes": [
+    {
+      "i": 0,
+      "tag": "button",
+      "role": "",
+      "type": "submit",
+      "name": "Customise",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 3434,
+        "y": 1858,
+        "w": 127,
+        "h": 44
+      },
+      "disabled": false,
+      "href": ""
+    },
+    {
+      "i": 1,
+      "tag": "button",
+      "role": "",
+      "type": "submit",
+      "name": "Reject All",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 3569,
+        "y": 1858,
+        "w": 117,
+        "h": 44
+      },
+      "disabled": false,
+      "href": ""
+    },
+    {
+      "i": 2,
+      "tag": "button",
+      "role": "",
+      "type": "submit",
+      "name": "Accept All",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 3694,
+        "y": 1858,
+        "w": 121,
+        "h": 44
+      },
+      "disabled": false,
+      "href": ""
+    },
+    {
+      "i": 3,
+      "tag": "a",
+      "role": "",
+      "type": "",
+      "name": "回测",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 199,
+        "y": 0,
+        "w": 165,
+        "h": 40
+      },
+      "disabled": false,
+      "href": "https://platform.worldquantbrain.com/simulate"
+    },
+    {
+      "i": 4,
+      "tag": "a",
+      "role": "",
+      "type": "",
+      "name": "Alphas",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 364,
+        "y": 0,
+        "w": 165,
+        "h": 40
+      },
+      "disabled": false,
+      "href": "https://platform.worldquantbrain.com/alphas/unsubmitted"
+    },
+    {
+      "i": 5,
+      "tag": "a",
+      "role": "",
+      "type": "",
+      "name": "学习",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 529,
+        "y": 0,
+        "w": 165,
+        "h": 40
+      },
+      "disabled": false,
+      "href": "https://platform.worldquantbrain.com/learn"
+    },
+    {
+      "i": 6,
+      "tag": "a",
+      "role": "",
+      "type": "",
+      "name": "数据",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 694,
+        "y": 0,
+        "w": 165,
+        "h": 40
+      },
+      "disabled": false,
+      "href": "https://platform.worldquantbrain.com/data"
+    },
+    {
+      "i": 7,
+      "tag": "a",
+      "role": "",
+      "type": "",
+      "name": "队伍",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 970,
+        "y": 0,
+        "w": 165,
+        "h": 40
+      },
+      "disabled": false,
+      "href": "https://platform.worldquantbrain.com/team/active"
+    },
+    {
+      "i": 8,
+      "tag": "a",
+      "role": "",
+      "type": "",
+      "name": "Community",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 1135,
+        "y": 0,
+        "w": 165,
+        "h": 40
+      },
+      "disabled": false,
+      "href": "https://support.worldquantbrain.com/hc/en-us/community/topics"
+    },
+    {
+      "i": 9,
+      "tag": "a",
+      "role": "",
+      "type": "",
+      "name": "IQC 2026",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 1300,
+        "y": 0,
+        "w": 123,
+        "h": 40
+      },
+      "disabled": false,
+      "href": "https://platform.worldquantbrain.com/iqc"
+    },
+    {
+      "i": 10,
+      "tag": "a",
+      "role": "",
+      "type": "",
+      "name": "兼职顾问项目",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 1422,
+        "y": 0,
+        "w": 125,
+        "h": 40
+      },
+      "disabled": false,
+      "href": "https://platform.worldquantbrain.com/consultant-program/"
+    },
+    {
+      "i": 11,
+      "tag": "a",
+      "role": "",
+      "type": "",
+      "name": "推荐好友",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 1547,
+        "y": 0,
+        "w": 119,
+        "h": 40
+      },
+      "disabled": false,
+      "href": "https://platform.worldquantbrain.com/referral"
+    },
+    {
+      "i": 12,
+      "tag": "div",
+      "role": "tab",
+      "type": "",
+      "name": "Simulation 1",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 0,
+        "y": 40,
+        "w": 200,
+        "h": 40
+      },
+      "disabled": false,
+      "href": ""
+    },
+    {
+      "i": 13,
+      "tag": "button",
+      "role": "",
+      "type": "submit",
+      "name": "Settings",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 39,
+        "y": 88,
+        "w": 92,
+        "h": 24
+      },
+      "disabled": false,
+      "href": ""
+    },
+    {
+      "i": 14,
+      "tag": "textarea",
+      "role": "textbox",
+      "type": "textarea",
+      "name": "Editor content",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 62,
+        "y": 157,
+        "w": 1677,
+        "h": 20
+      },
+      "disabled": false,
+      "href": ""
+    },
+    {
+      "i": 15,
+      "tag": "button",
+      "role": "",
+      "type": "submit",
+      "name": "+ Clone this Alpha in a new tab",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 1647,
+        "y": 1829,
+        "w": 193,
+        "h": 34
+      },
+      "disabled": true,
+      "href": ""
+    },
+    {
+      "i": 16,
+      "tag": "button",
+      "role": "",
+      "type": "submit",
+      "name": "Example",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 20,
+        "y": 1886,
+        "w": 125,
+        "h": 38
+      },
+      "disabled": false,
+      "href": ""
+    },
+    {
+      "i": 17,
+      "tag": "button",
+      "role": "",
+      "type": "submit",
+      "name": "Simulate",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 1760,
+        "y": 1886,
+        "w": 140,
+        "h": 38
+      },
+      "disabled": true,
+      "href": ""
+    },
+    {
+      "i": 18,
+      "tag": "a",
+      "role": "",
+      "type": "",
+      "name": "Reaching gold 0 / 10000 0%",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 2067,
+        "y": 204,
+        "w": 1744,
+        "h": 60
+      },
+      "disabled": false,
+      "href": "https://platform.worldquantbrain.com/competition/challenge"
+    },
+    {
+      "i": 19,
+      "tag": "a",
+      "role": "",
+      "type": "",
+      "name": "becoming a Research Consultant",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 2500,
+        "y": 549,
+        "w": 700,
+        "h": 46
+      },
+      "disabled": false,
+      "href": "https://support.worldquantbrain.com/hc/en-us/sections/4419952433815-Overview-of-the-consultant-onboarding-process"
+    },
+    {
+      "i": 20,
+      "tag": "button",
+      "role": "",
+      "type": "button",
+      "name": "Close",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 2837,
+        "y": 775,
+        "w": 85,
+        "h": 40
+      },
+      "disabled": false,
+      "href": ""
+    },
+    {
+      "i": 21,
+      "tag": "button",
+      "role": "",
+      "type": "submit",
+      "name": "Show hint",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 1957,
+        "y": 1266,
+        "w": 140,
+        "h": 40
+      },
+      "disabled": false,
+      "href": ""
+    },
+    {
+      "i": 22,
+      "tag": "button",
+      "role": "",
+      "type": "submit",
+      "name": "Show answer",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 1957,
+        "y": 1328,
+        "w": 140,
+        "h": 40
+      },
+      "disabled": false,
+      "href": ""
+    },
+    {
+      "i": 23,
+      "tag": "button",
+      "role": "",
+      "type": "submit",
+      "name": "Previous",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 1940,
+        "y": 1437,
+        "w": 100,
+        "h": 40
+      },
+      "disabled": false,
+      "href": ""
+    },
+    {
+      "i": 24,
+      "tag": "button",
+      "role": "",
+      "type": "submit",
+      "name": "Next",
+      "value": "",
+      "id": "",
+      "testid": "",
+      "rect": {
+        "x": 3742,
+        "y": 1437,
+        "w": 78,
+        "h": 40
+      },
+      "disabled": true,
+      "href": ""
+    }
+  ]
+}

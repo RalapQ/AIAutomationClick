@@ -9,7 +9,7 @@ const MOD = process.platform === 'darwin' ? 'Meta' : 'Control';
 
 export type Step =
   | { action: 'goto'; url: string }
-  | { action: 'click'; target: Target; timeout?: number }
+  | { action: 'click'; target: Target; timeout?: number; optional?: boolean }
   | { action: 'fill'; target: Target; value: string; timeout?: number }
   | { action: 'select'; target: Target; value: string }
   | { action: 'check'; target: Target }
@@ -64,8 +64,13 @@ async function execute(page: Page, step: Step): Promise<void> {
       return;
 
     case 'click': {
-      const locator = await resolve(page, step.target);
-      await locator.click({ timeout: step.timeout ?? 15_000 });
+      try {
+        const locator = await resolve(page, step.target);
+        await locator.click({ timeout: step.timeout ?? 15_000 });
+      } catch (error) {
+        if (!step.optional) throw error;
+        console.log(`  跳过（页面上没有）：${JSON.stringify(step.target)}`);
+      }
       return;
     }
 

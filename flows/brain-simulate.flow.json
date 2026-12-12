@@ -1,18 +1,16 @@
 {
   "name": "BRAIN 单次仿真",
-  "_note": "首次运行前先执行 npm run brain inspect --url=/simulate，把下面 target 的 label / text 换成页面里真实存在的文案。",
+  "_note": "表达式先写死；Region/Universe 等参数等 settings 面板采集完再补。",
   "steps": [
     { "action": "goto", "url": "/simulate" },
-    { "action": "snapshot", "out": "simulate-before.json" },
-    { "action": "assertVisible", "target": { "label": "Expression" }, "message": "未找到表达式输入框，请先用 inspect 校准选择器" },
-    { "action": "fill", "target": { "label": "Expression" }, "value": "rank(ts_delta(close, 5))" },
-    { "action": "select", "target": { "label": "Region" }, "value": "USA" },
-    { "action": "select", "target": { "label": "Universe" }, "value": "TOP3000" },
-    { "action": "select", "target": { "label": "Delay" }, "value": "1" },
-    { "action": "select", "target": { "label": "Neutralization" }, "value": "SUBINDUSTRY" },
-    { "action": "select", "target": { "label": "Decay" }, "value": "0" },
+    { "action": "click", "target": { "text": "Accept All" }, "optional": true },
+    { "action": "click", "target": { "text": "Close" }, "optional": true },
+    { "action": "fill", "target": { "role": "textbox", "label": "Editor content" }, "value": "rank(ts_delta(close, 5))" },
+    { "action": "sleep", "ms": 500 },
+    { "action": "screenshot", "out": "before-simulate.png" },
     { "action": "click", "target": { "text": "Simulate" } },
     { "action": "waitFor", "target": { "text": "Sharpe" }, "timeout": 180000 },
-    { "action": "snapshot", "out": "simulate-result.json" }
+    { "action": "snapshot", "out": "simulate-result.json" },
+    { "action": "screenshot", "out": "simulate-result.png" }
   ]
 }

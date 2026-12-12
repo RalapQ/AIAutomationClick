@@ -1,0 +1,13 @@
+{
+  "name": "采集 Settings 参数面板",
+  "_note": "先跑这个：关掉遮挡层、展开 Settings、把参数控件和截图都留下来。",
+  "steps": [
+    { "action": "goto", "url": "/simulate" },
+    { "action": "click", "target": { "text": "Accept All" }, "optional": true },
+    { "action": "click", "target": { "text": "Close" }, "optional": true },
+    { "action": "click", "target": { "text": "Settings" } },
+    { "action": "sleep", "ms": 1500 },
+    { "action": "snapshot", "out": "ui-settings.json" },
+    { "action": "screenshot", "out": "settings.png" }
+  ]
+}
