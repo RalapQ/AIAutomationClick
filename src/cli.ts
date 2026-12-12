@@ -13,6 +13,7 @@ brain — macOS Chrome 上操作 platform.worldquantbrain.com
 用法:
   npm run brain login                    首次登录（含 2FA），登录态存入专用 Chrome 配置目录
   npm run brain status                   检查登录状态与导航结构
+  npm run brain open                     常驻模式：开一个窗口并把调试端口挂住，后续命令都附着到它
   npm run brain inspect [--url=/simulate] [--out=ui.json]
                                          导出当前页所有可交互元素，用来写流程脚本
   npm run brain run flows/brain-simulate.flow.json [--keep-open] [--continue-on-error]
@@ -47,7 +48,16 @@ async function main(): Promise<void> {
     return;
   }
 
+  if (command === 'open') {
+    await cmdOpen();
+    return;
+  }
+
   const session = await openSession();
+  if (session.attached) {
+    console.log('（已附着到常驻 Chrome 窗口，命令结束后不会关闭浏览器）');
+  }
+
   try {
     switch (command) {
       case 'login':
@@ -82,6 +92,21 @@ async function main(): Promise<void> {
   }
 }
 
+async function cmdOpen(): Promise<void> {
+  const session = await openSession({ launchWithDebugPort: config.debugPort });
+  await goto(session.page, '/');
+
+  console.log(`Chrome 已常驻，调试端口 ${config.debugPort}。`);
+  console.log('这个窗口不要关，其它命令会自动附着上来；需要停下时按 Ctrl+C。\n');
+
+  if (!(await isLoggedIn(session.page))) {
+    console.log('当前未登录，请在这个窗口里完成登录，然后另开一个终端跑 npm run brain -- status。');
+  }
+
+  // 保持进程存活，浏览器窗口就不会被关掉
+  await new Promise(() => undefined);
+}
+
 async function cmdLogin(session: import('./browser.js').Session): Promise<void> {
   const { page } = session;
   await goto(page, '/');
@@ -94,6 +119,7 @@ async function cmdLogin(session: import('./browser.js').Session): Promise<void> 
 
   console.log('请在「刚刚弹出的这个」Chrome 窗口内完成登录（账号密码 + 可能的 2FA）。');
   console.log('注意：你日常使用的 Chrome 不算，必须是脚本拉起的这个窗口。');
+  console.log('若希望登录后窗口不关闭，请先跑 npm run brain -- open，再回来跑 login。');
   console.log(`最多等待 ${Math.round(config.loginTimeoutMs / 1000)} 秒…\n`);
 
   const ok = await waitForLogin(page);

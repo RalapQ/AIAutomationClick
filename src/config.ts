@@ -19,6 +19,9 @@ export const config = {
   /** 已有一个带 --remote-debugging-port 的 Chrome 时，填 http://127.0.0.1:9222 直接接管。 */
   cdpEndpoint: process.env.BRAIN_CDP_ENDPOINT,
 
+  /** 常驻模式的调试端口。`npm run brain -- open` 用它拉起窗口，其他命令自动附着。 */
+  debugPort: Number(process.env.BRAIN_DEBUG_PORT ?? 9222),
+
   headless: process.env.BRAIN_HEADLESS === '1',
 
   /** 每步操作之间的减速，便于肉眼观察和规避风控。 */
